@@ -2,6 +2,8 @@
 
 Personal software developer portfolio built with **React 19**, **Vite**, **Tailwind CSS v4**, and **Motion**.
 
+**Live Site:** [deep-khandhar.vercel.app](https://deep-khandhar.vercel.app/)
+
 ## Overview
 
 This portfolio highlights full-stack web applications, interactive tools, and Android builds crafted across React.js, JavaScript, Node.js, Express.js, PHP, Laravel, Kotlin, C#, MySQL, and SQLite.
