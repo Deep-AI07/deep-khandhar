@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { Mail, Phone, X } from 'lucide-react';
+import { Download, Mail, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { NavigateOptions, RouteId, SOCIAL_LINKS } from '../types';
+import { NavigateOptions, PORTFOLIO_ASSETS, RouteId, SOCIAL_LINKS } from '../types';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -123,16 +123,15 @@ export function ResumeModal({
           >
             View Full About Page
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onNavigate('contact');
-            }}
-            className="rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-container transition-colors"
+          <a
+            href={PORTFOLIO_ASSETS.resumePdf}
+            download="Deep_Khandhar_Resume.pdf"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg font-semibold hover:bg-primary-container transition-colors"
           >
-            Request PDF Copy
-          </button>
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>Download Resume PDF</span>
+          </a>
         </div>
           </motion.div>
         </motion.div>

@@ -3,7 +3,6 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { FloatingNav } from './components/FloatingNav';
 import { Footer } from './components/Footer';
-import { ResumeModal } from './components/ResumeModal';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
@@ -40,7 +39,6 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState<RouteId>(() =>
     parseRouteFromLocation()
   );
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   useEffect(() => {
     document.title = ROUTE_TITLES[currentRoute];
@@ -98,12 +96,7 @@ export default function App() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex-1 flex flex-col"
           >
-            {currentRoute === 'home' && (
-              <HomePage
-                onNavigate={navigate}
-                onOpenResume={() => setResumeModalOpen(true)}
-              />
-            )}
+            {currentRoute === 'home' && <HomePage onNavigate={navigate} />}
             {currentRoute === 'work' && <WorkPage onNavigate={navigate} />}
             {currentRoute === 'case-study-luxefurnish' && (
               <LuxefurnishCaseStudyPage onNavigate={navigate} />
@@ -114,12 +107,6 @@ export default function App() {
         </AnimatePresence>
 
         <Footer onNavigate={navigate} />
-
-        <ResumeModal
-          isOpen={resumeModalOpen}
-          onClose={() => setResumeModalOpen(false)}
-          onNavigate={navigate}
-        />
       </div>
     </MotionConfig>
   );

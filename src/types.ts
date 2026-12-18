@@ -20,6 +20,7 @@ export const PORTFOLIO_ASSETS = {
   resumeForgeHero: '/src/assets/images/resumeforge_hero.jpg',
   gymFitnessHero: '/src/assets/images/gym_fitness_hero.jpg',
   vedicServicesHero: '/src/assets/images/vedic_services_hero.jpg',
+  resumePdf: '/Deep_Khandhar_Resume.pdf',
 } as const;
 
 export const SOCIAL_LINKS = {

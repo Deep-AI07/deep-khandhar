@@ -3,7 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  FileText,
+  Download,
   Globe,
   GraduationCap,
   Mail,
@@ -17,11 +17,15 @@ import { ProjectThumbnail } from '../components/ProjectThumbnail';
 import { Reveal } from '../components/Reveal';
 import { SkillsSection } from '../components/SkillsSection';
 import { PORTFOLIO_PROJECTS, ProjectItem } from '../data/projects';
-import { NavigateOptions, RouteId, SOCIAL_LINKS } from '../types';
+import {
+  NavigateOptions,
+  PORTFOLIO_ASSETS,
+  RouteId,
+  SOCIAL_LINKS,
+} from '../types';
 
 interface HomePageProps {
   onNavigate: (route: RouteId, options?: NavigateOptions) => void;
-  onOpenResume: () => void;
 }
 
 interface MarqueeTechItem {
@@ -115,7 +119,7 @@ const MARQUEE_SKILLS: MarqueeTechItem[] = [
   },
 ];
 
-export function HomePage({ onNavigate, onOpenResume }: HomePageProps) {
+export function HomePage({ onNavigate }: HomePageProps) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   const handleViewProject = (project: ProjectItem) => {
@@ -162,15 +166,15 @@ export function HomePage({ onNavigate, onOpenResume }: HomePageProps) {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
-              <button
-                id="open-resume-modal"
-                type="button"
-                onClick={onOpenResume}
+              <a
+                id="download-resume-btn"
+                href={PORTFOLIO_ASSETS.resumePdf}
+                download="Deep_Khandhar_Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-outline bg-surface-container-low text-on-surface px-6 py-3 font-body text-label-lg font-medium transition-all duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0"
               >
-                <FileText className="w-4 h-4 text-secondary" aria-hidden="true" />
+                <Download className="w-4 h-4 text-secondary" aria-hidden="true" />
                 <span>Download Resume</span>
-              </button>
+              </a>
             </div>
 
             {/* Social Links Strip */}
