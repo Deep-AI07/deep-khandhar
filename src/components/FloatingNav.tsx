@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Mail, Menu, X } from 'lucide-react';
 import {
   NavigateOptions,
@@ -13,6 +13,7 @@ interface FloatingNavProps {
 }
 
 export function FloatingNav({ currentRoute, onNavigate }: FloatingNavProps) {
+  const navContainerRef = useRef<HTMLDivElement>(null);
   const [isScrolledDown, setIsScrolledDown] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
@@ -30,6 +31,39 @@ export function FloatingNav({ currentRoute, onNavigate }: FloatingNavProps) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handlePointerDownOutside = (e: PointerEvent) => {
+      if (
+        navContainerRef.current &&
+        !navContainerRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleScrollClose = () => {
+      setMobileMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDownOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', handleScrollClose, { passive: true });
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDownOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', handleScrollClose);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -59,6 +93,7 @@ export function FloatingNav({ currentRoute, onNavigate }: FloatingNavProps) {
 
   return (
     <div
+      ref={navContainerRef}
       onFocus={(e) => {
         if (e.target instanceof HTMLElement && e.target.matches(':focus-visible')) {
           setIsFocusedWithin(true);
@@ -235,9 +270,9 @@ export function FloatingNav({ currentRoute, onNavigate }: FloatingNavProps) {
         id="mobile-nav"
         aria-label="Mobile Navigation"
         aria-hidden={!mobileMenuOpen}
-        className={`md:hidden mt-2 bg-inverse-surface/95 backdrop-blur-md text-inverse-on-surface border border-outline/40 rounded-lg px-5 flex flex-col gap-3 overflow-hidden transition-[max-height,opacity,padding,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`md:hidden mt-2 bg-surface-container-low/98 backdrop-blur-xl text-inverse-on-surface border border-outline/45 rounded-2xl px-5 flex flex-col gap-3 overflow-hidden transition-[max-height,opacity,padding,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           mobileMenuOpen
-            ? 'max-h-64 opacity-100 py-4 translate-y-0 pointer-events-auto shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
+            ? 'max-h-64 opacity-100 py-4 translate-y-0 pointer-events-auto shadow-[0_16px_40px_rgba(0,0,0,0.6)]'
             : 'max-h-0 opacity-0 py-0 -translate-y-2 pointer-events-none border-transparent'
         }`}
       >
