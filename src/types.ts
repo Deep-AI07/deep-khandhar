@@ -11,8 +11,6 @@ export interface NavigateOptions {
 
 export const PORTFOLIO_ASSETS = {
   profilePortrait: '/src/assets/images/deep_khandhar_portrait.jpg',
-  developerStudio:
-    '/src/assets/images/developer_studio_still_life_1797350165642.jpg',
   luxefurnishHero: '/src/assets/images/luxefurnish_hero_1797350165336.jpg',
   aksharMandirHero: '/src/assets/images/akshar_mandir_hero_1797350165608.jpg',
   luxefurnishAdmin:

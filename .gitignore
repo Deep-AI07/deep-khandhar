@@ -1,8 +1,36 @@
+# Dependencies & Build Outputs
 node_modules/
-build/
 dist/
+build/
 coverage/
-.DS_Store
+.vercel/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*credential*
+cookies*.txt
+
+# Databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs & OS Files
 *.log
-.env*
-!.env.example
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE / Editor Files
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+
+# Local Design Drafts
+design/
